@@ -24,3 +24,24 @@ class ProductoDAO:
             )
             for p in ProductoModel.select()
         ]
+
+    def update(self, vo: ProductoVO):
+        obj = ProductoModel.get(
+            ProductoModel.id == vo.id_producto
+        )
+
+        obj.nombre = vo.nombre
+        obj.descripcion = vo.descripcion
+        obj.precio = vo.precio
+        obj.disponible = vo.disponible
+        obj.save()
+
+        return True
+
+    def delete(self, vo: ProductoVO):
+        obj = ProductoModel.get(
+            ProductoModel.id == vo.id_producto
+        )
+
+        obj.delete_instance()
+        return True

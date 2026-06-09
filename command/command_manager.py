@@ -7,7 +7,10 @@ class CommandManager:
         command.execute()
         self.history.append(command)
 
-    def deshacer(self):
-        if self.history:
-            cmd = self.history.pop()
-            cmd.undo()
+    def undo(self):
+        if not self.history:
+            print("No hay acciones para deshacer")
+            return
+
+        command = self.history.pop()
+        command.undo()

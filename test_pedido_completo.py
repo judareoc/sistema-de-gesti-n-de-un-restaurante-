@@ -1,64 +1,59 @@
 from controller.pedido_controller import PedidoController
 from model.vo.PedidoVO import PedidoVO
 
-def main():
-    controller = PedidoController()
 
-    print("\n=== 1. CREAR PEDIDO ===")
+controller = PedidoController()
 
-    pedido = PedidoVO(
-        id_pedido=0,
-        id_cliente=1,
-        id_mesa=1,
-        total=0,
-        estado=""
-    )
+print("=== CREAR PEDIDO ===")
 
-    controller.crear_pedido(pedido)
+pedido = PedidoVO(
+    id_pedido=0,
+    id_cliente=1,
+    id_mesa=1,
+    total=0,
+    estado="pendiente",
+    es_reversion=0,
+    pedido_original_id=None
+)
 
-    # 🔥 obtener ID del pedido creado
-    pedido_id = controller.manager.history[-1].pedido_id
+pedido_id = controller.crear_pedido(
+    pedido
+)
 
-    print("Pedido creado con ID:", pedido_id)
+print("Pedido:", pedido_id)
 
+print("\n=== AGREGAR PRODUCTOS ===")
 
-    print("\n=== 2. AGREGAR PRODUCTOS ===")
+controller.agregar_producto(
+    pedido_id,
+    1,
+    2,
+    15000
+)
 
-    # ⚠️ producto_id debe existir en BD
-    controller.service.agregar_producto(
-        pedido_id,
-        producto_id=1,
-        cantidad=2,
-        precio=10000
-    )
+controller.agregar_producto(
+    pedido_id,
+    2,
+    1,
+    8000
+)
 
-    controller.service.agregar_producto(
-        pedido_id,
-        producto_id=1,
-        cantidad=1,
-        precio=15000
-    )
+print("Productos agregados")
 
-    print("Productos agregados correctamente")
+print("\n=== GENERAR FACTURA ===")
 
+factura_id = controller.generar_factura(
+    pedido_id
+)
 
-    print("\n=== 3. CALCULAR TOTAL ===")
+print("Factura:", factura_id)
 
-    total = controller.service.calcular_total(pedido_id)
-    print("Total del pedido:", total)
+print("\n=== REGISTRAR PAGO ===")
 
+controller.registrar_pago(
+    factura_id,
+    38000,
+    "efectivo"
+)
 
-    print("\n=== 4. GENERAR FACTURA ===")
-
-    factura_id = controller.service.generar_factura(pedido_id)
-    print("Factura generada con ID:", factura_id)
-
-
-    print("\n=== 5. UNDO (CANCELAR PEDIDO) ===")
-
-    controller.deshacer()
-    print("Pedido cancelado correctamente")
-
-
-if __name__ == "__main__":
-    main()
+print("Pago registrado")

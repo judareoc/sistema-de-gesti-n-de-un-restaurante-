@@ -1,9 +1,10 @@
 from dataclasses import dataclass
+from typing import Optional
 
 @dataclass
 class MesaVO:
     id_mesa: int
     numero_mesa: int
     capacidad: int
-    ubicacion: str
-    estado: str
+    ubicacion: Optional[str] = None
+    estado: str = "disponible"

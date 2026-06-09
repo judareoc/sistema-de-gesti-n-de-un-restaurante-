@@ -3,7 +3,7 @@ from typing import Optional
 
 @dataclass
 class ClienteVO:
-    id_cliente: int
+    id: int
     nombre: str
     apellido: Optional[str] = None
     telefono: Optional[str] = None

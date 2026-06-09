@@ -1,13 +1,14 @@
-from peewee import Model, AutoField, IntegerField, CharField
-from .database import db
+from peewee import *
+from model.dao.basic.database import db
 
 class MesaModel(Model):
     id = AutoField()
-    numero_mesa = IntegerField()
+
+   
+    numero = IntegerField()   
     capacidad = IntegerField()
-    ubicacion = CharField()
     estado = CharField()
 
     class Meta:
         database = db
-        table_name = "mesa"
+        table_name = "mesas"

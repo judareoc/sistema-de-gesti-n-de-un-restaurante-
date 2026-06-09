@@ -86,3 +86,21 @@ CREATE TABLE IF NOT EXISTS historial_operaciones (
     datos_despues TEXT,
     fecha TEXT
 );
+
+CREATE TABLE IF NOT EXISTS cargos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    descripcion TEXT
+);
+
+CREATE TABLE IF NOT EXISTS empleados (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    apellido TEXT NOT NULL,
+    telefono TEXT,
+    salario REAL,
+    fecha_contrato TEXT,
+    activo INTEGER DEFAULT 1,
+    cargo_id INTEGER,
+    FOREIGN KEY(cargo_id) REFERENCES cargos(id)
+);
